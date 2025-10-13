@@ -37,7 +37,7 @@ public class LargeDictionary<TKey, TValue> where TKey : notnull
     }
 
     public LargeDictionary(IDictionary<TKey, TValue> dictionary, IEqualityComparer<TKey>? comparer = null) 
-        : this(dictionary.Count, comparer)
+        : this(dictionary?.Count ?? 0, comparer)
     {
         ArgumentNullException.ThrowIfNull(dictionary);
 
