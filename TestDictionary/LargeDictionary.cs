@@ -3,12 +3,10 @@ namespace TestDictionary;
 public class LargeDictionary<TKey, TValue> where TKey : notnull
 {
     private readonly Dictionary<int, Dictionary<TKey, TValue>> _storage;
-    
-    private readonly IEqualityComparer<TKey> _comparer;
 
     public long Count { get; private set; }
 
-    public IEqualityComparer<TKey> Comparer => _comparer;
+    public IEqualityComparer<TKey> Comparer { get; }
 
     public LargeDictionary() : this(0)
     {
@@ -20,7 +18,7 @@ public class LargeDictionary<TKey, TValue> where TKey : notnull
 
     public LargeDictionary(int capacity, IEqualityComparer<TKey>? comparer = null)
     {
-        _comparer = comparer ?? EqualityComparer<TKey>.Default;
+        Comparer = comparer ?? EqualityComparer<TKey>.Default;
         
         // ~ sqrt for 1st level
         var estimatedFirstLevel = capacity > 0 ? (int)Math.Sqrt(capacity) : 0;
@@ -63,7 +61,7 @@ public class LargeDictionary<TKey, TValue> where TKey : notnull
             
             if (!_storage.TryGetValue(partitionIndex, out var innerDict))
             {
-                innerDict = new Dictionary<TKey, TValue>(_comparer);
+                innerDict = new Dictionary<TKey, TValue>(Comparer);
                 _storage[partitionIndex] = innerDict;
             }
 
@@ -80,7 +78,7 @@ public class LargeDictionary<TKey, TValue> where TKey : notnull
         
         if (!_storage.TryGetValue(partitionIndex, out var innerDict))
         {
-            innerDict = new Dictionary<TKey, TValue>(_comparer);
+            innerDict = new Dictionary<TKey, TValue>(Comparer);
             _storage[partitionIndex] = innerDict;
         }
 
@@ -153,7 +151,7 @@ public class LargeDictionary<TKey, TValue> where TKey : notnull
     private int GetPartitionIndex(TKey key)
     {
         if (key is not long longKey)
-            return _comparer.GetHashCode(key);
+            return Comparer.GetHashCode(key);
         
         var hash = (int)(longKey ^ (longKey >> 32));
         hash ^= hash >> 16;
