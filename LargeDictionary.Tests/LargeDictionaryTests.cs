@@ -1,4 +1,4 @@
-namespace TestDictionary.Tests;
+namespace LargeDictionary.Tests;
 
 public class LargeDictionaryTests
 {

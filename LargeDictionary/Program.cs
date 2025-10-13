@@ -1,5 +1,5 @@
 ﻿using System.Diagnostics;
-using TestDictionary;
+using LargeDictionary;
 
 void StartTestDict()
 {

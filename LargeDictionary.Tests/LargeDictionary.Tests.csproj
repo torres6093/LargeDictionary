@@ -21,7 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\TestDictionary\TestDictionary.csproj" />
+    <ProjectReference Include="..\LargeDictionary\LargeDictionary.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,4 +1,4 @@
-namespace TestDictionary;
+namespace LargeDictionary;
 
 public class LargeDictionary<TKey, TValue> where TKey : notnull
 {
