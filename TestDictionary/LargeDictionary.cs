@@ -152,13 +152,12 @@ public class LargeDictionary<TKey, TValue> where TKey : notnull
 
     private int GetPartitionIndex(TKey key)
     {
-        var hashCode = _comparer.GetHashCode(key);
-
-        if (key is long longKey)
-        {
-            hashCode = (int)(longKey >> 32) ^ (int)(uint)longKey;
-        }
-
-        return hashCode & int.MaxValue;
+        if (key is not long longKey)
+            return _comparer.GetHashCode(key);
+        
+        var hash = (int)(longKey ^ (longKey >> 32));
+        hash ^= hash >> 16;
+        hash ^= hash >> 8;
+        return hash;
     }
 }
